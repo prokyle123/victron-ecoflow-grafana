@@ -1,0 +1,2098 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "datasource",
+          "uid": "grafana"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "book",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Daily Story",
+      "tooltip": "Daily Story",
+      "type": "link",
+      "url": "/d/delta-daily-story/delta-3-max-plus-daily-story"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "System Now",
+      "tooltip": "System Now",
+      "type": "link",
+      "url": "/d/delta3-system-now/delta-3-max-plus-system-now"
+    },
+    {
+      "asDropdown": false,
+      "icon": "bolt",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "DELTA Mission Control",
+      "tooltip": "DELTA Mission Control",
+      "type": "link",
+      "url": "/d/delta3-mission-control/delta-3-max-plus-mission-control"
+    },
+    {
+      "asDropdown": false,
+      "icon": "battery-4",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "DELTA Overview",
+      "tooltip": "DELTA Overview",
+      "type": "link",
+      "url": "/d/ecoflow-delta3max/delta-3-max-plus-command-center"
+    },
+    {
+      "asDropdown": false,
+      "icon": "graph-bar",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "DELTA Analytics",
+      "tooltip": "DELTA Analytics",
+      "type": "link",
+      "url": "/d/ecoflow-delta-analytics/delta-3-max-plus-energy-analytics"
+    },
+    {
+      "asDropdown": false,
+      "icon": "cloud",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "DELTA Forecast",
+      "tooltip": "DELTA Forecast",
+      "type": "link",
+      "url": "/d/delta-solar-forecast/delta-3-max-plus-solar-forecast"
+    },
+    {
+      "asDropdown": false,
+      "icon": "snowflake",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "WAVE 2",
+      "tooltip": "WAVE 2",
+      "type": "link",
+      "url": "/d/ecoflow-wave2/wave-2-climate-command-center"
+    },
+    {
+      "asDropdown": false,
+      "icon": "dashboard",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Victron Overview",
+      "tooltip": "Victron Overview",
+      "type": "link",
+      "url": "/d/victron-solar-main/victron-solar-command-center"
+    },
+    {
+      "asDropdown": false,
+      "icon": "bolt",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Solar Collection",
+      "tooltip": "Solar Collection",
+      "type": "link",
+      "url": "/d/victron-solar-collection/solar-energy-collection"
+    },
+    {
+      "asDropdown": false,
+      "icon": "cloud",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Forecast",
+      "tooltip": "Forecast",
+      "type": "link",
+      "url": "/d/victron-solar-forecast/victron-solar-forecast-and-performance"
+    },
+    {
+      "asDropdown": false,
+      "icon": "heart",
+      "includeVars": true,
+      "keepTime": true,
+      "tags": [],
+      "targetBlank": false,
+      "title": "System Health",
+      "tooltip": "System Health",
+      "type": "link",
+      "url": "/d/victron-solar-health/victron-system-health"
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "\ud83d\udcd6 DELTA Daily Story",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 2,
+      "title": "Day Rating",
+      "description": "Today's overall read-only health rating.",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "NORMAL"
+                },
+                "1": {
+                  "color": "yellow",
+                  "index": 1,
+                  "text": "ATTENTION"
+                },
+                "2": {
+                  "color": "red",
+                  "index": 2,
+                  "text": "CRITICAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"day_rating_code\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Day Rating\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Day Rating"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Current Battery",
+      "description": "",
+      "type": "gauge",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 10
+              },
+              {
+                "color": "yellow",
+                "value": 20
+              },
+              {
+                "color": "green",
+                "value": 40
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"current_soc\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Current Battery\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Current Battery"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Energy Delivered",
+      "description": "Energy delivered to all loads since local midnight.",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"energy_delivered_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Energy Delivered\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Energy Delivered"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Peak Load",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1200
+              },
+              {
+                "color": "red",
+                "value": 1800
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"peak_output_w\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Peak Load\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Peak Load"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Battery-only Time",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "minutes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"battery_only_minutes\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Battery-only Time\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Battery-only Time"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Events Today",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 1,
+        "w": 4,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"event_count\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Events Today\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Events Today"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Today\u2019s Story",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 9,
+      "title": "Live Daily Narrative",
+      "description": "This narrative is produced by the collector, so it remains lightweight even when System Now is open.",
+      "type": "table",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) =>\n    r._measurement == \"ecoflow_delta_daily_story\" and\n    r.serial == \"${delta_serial}\" and\n    contains(\n      value: r._field,\n      set: [\n        \"daily_story\",\n        \"attention_story\",\n        \"latest_event_message\",\n        \"dominant_output_label\"\n      ]\n    )\n  )\n  |> group(columns: [\"_field\"])\n  |> last()\n  |> group()\n  |> pivot(\n    rowKey: [\"serial\", \"device_name\", \"local_date\"],\n    columnKey: [\"_field\"],\n    valueColumn: \"_value\"\n  )",
+          "refId": "A",
+          "legendFormat": "Live Daily Narrative"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Energy at a Glance",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 11,
+      "title": "Energy Received",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"energy_received_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Energy Received\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Energy Received"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Solar Collected",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 16,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"solar_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Solar Collected\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Solar Collected"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "AC Charging",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 16,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"ac_input_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"AC Charging\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "AC Charging"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Net Energy",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watth"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"net_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Net Energy\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Net Energy"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Average Load",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 16,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"average_output_w\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Average Load\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Average Load"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Peak Solar",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 16,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"peak_solar_w\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Peak Solar\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Peak Solar"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Battery Day",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 18,
+      "title": "Start Battery",
+      "description": "",
+      "type": "gauge",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 4,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"start_soc\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Start Battery\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Start Battery"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Lowest Battery",
+      "description": "",
+      "type": "gauge",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 22,
+        "w": 4,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 10
+              },
+              {
+                "color": "yellow",
+                "value": 20
+              },
+              {
+                "color": "green",
+                "value": 40
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"lowest_soc\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Lowest Battery\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Lowest Battery"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Highest Battery",
+      "description": "",
+      "type": "gauge",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 22,
+        "w": 4,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "sizing": "auto"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"highest_soc\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Highest Battery\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Highest Battery"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "SOC Change",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 4,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"soc_change_percent\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"SOC Change\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "SOC Change"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Charging Time",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 22,
+        "w": 4,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "minutes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"charging_minutes\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Charging Time\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Charging Time"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Idle Time",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 22,
+        "w": 4,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "minutes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"idle_minutes\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Idle Time\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Idle Time"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Where Today\u2019s Output Went",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 25,
+      "title": "Energy by Output Group",
+      "description": "Honest category split. It does not claim to identify the actual device plugged into an outlet.",
+      "type": "piechart",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 10,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 1,
+          "mappings": [],
+          "unit": "watth",
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "displayLabels": [
+          "name",
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"ac_output_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"AC Loads\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "AC Loads"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"usb_c_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"USB-C\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "B",
+          "legendFormat": "USB-C"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"usb_qc_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"USB-QC\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "C",
+          "legendFormat": "USB-QC"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"dc_output_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"12V DC\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "D",
+          "legendFormat": "12V DC"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -30m)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_delta_daily_story\" and r._field == \"internal_output_energy_today_wh\" and r.serial == \"${delta_serial}\")\n  |> last()\n  |> set(key: \"_field\", value: \"Other / Internal\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "E",
+          "legendFormat": "Other / Internal"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Today\u2019s Load and Battery Behavior",
+      "description": "One-day trend: power behavior and SOC movement.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 30,
+        "w": 14,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 1,
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Battery SOC"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_device\" and r._field == \"output_power_w\" and r.serial == \"${delta_serial}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> set(key: \"_field\", value: \"Output\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Output"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_device\" and r._field == \"input_power_w\" and r.serial == \"${delta_serial}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> set(key: \"_field\", value: \"Input\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "B",
+          "legendFormat": "Input"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_device\" and r._field == \"solar_power_w\" and r.serial == \"${delta_serial}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> set(key: \"_field\", value: \"Solar\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "C",
+          "legendFormat": "Solar"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"ecoflow_device\" and r._field == \"soc\" and r.serial == \"${delta_serial}\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> set(key: \"_field\", value: \"Battery SOC\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "D",
+          "legendFormat": "Battery SOC"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "What Changed",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 28,
+      "title": "Latest Events \u2014 Past 24 Hours",
+      "description": "Automatic changes such as source starts/stops, mode changes, output changes, and threshold crossings.",
+      "type": "table",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 24,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -24h)\n  |> filter(fn: (r) =>\n    r._measurement == \"ecoflow_delta_event\" and\n    r.serial == \"${delta_serial}\" and\n    r._field == \"message\"\n  )\n  |> keep(columns: [\"_time\", \"level\", \"category\", \"code\", \"_value\"])\n  |> rename(columns: {_value: \"message\"})\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 12)",
+          "refId": "A",
+          "legendFormat": "Latest Events \u2014 Past 24 Hours"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Daily History",
+      "type": "row",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 30,
+      "title": "Last 14 Days \u2014 Energy Delivered and Lowest SOC",
+      "description": "Daily snapshots become more useful after the collector has seen complete days.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 50,
+        "w": 16,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 1,
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watth"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Lowest SOC"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -14d)\n  |> filter(fn: (r) =>\n    r._measurement == \"ecoflow_delta_daily_story\" and\n    r.serial == \"${delta_serial}\" and\n    r._field == \"energy_delivered_today_wh\"\n  )\n  |> aggregateWindow(every: 1d, fn: last, createEmpty: false)\n  |> set(key: \"_field\", value: \"Energy Delivered\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Energy Delivered"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -14d)\n  |> filter(fn: (r) =>\n    r._measurement == \"ecoflow_delta_daily_story\" and\n    r.serial == \"${delta_serial}\" and\n    r._field == \"lowest_soc\"\n  )\n  |> aggregateWindow(every: 1d, fn: last, createEmpty: false)\n  |> set(key: \"_field\", value: \"Lowest SOC\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "B",
+          "legendFormat": "Lowest SOC"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Last 14 Days \u2014 Peak and Average Load",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "victron-influx"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 50,
+        "w": 8,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 1,
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 14,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -14d)\n  |> filter(fn: (r) =>\n    r._measurement == \"ecoflow_delta_daily_story\" and\n    r.serial == \"${delta_serial}\" and\n    r._field == \"peak_output_w\"\n  )\n  |> aggregateWindow(every: 1d, fn: last, createEmpty: false)\n  |> set(key: \"_field\", value: \"Peak Load\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "A",
+          "legendFormat": "Peak Load"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "victron-influx"
+          },
+          "query": "from(bucket: \"solar\")\n  |> range(start: -14d)\n  |> filter(fn: (r) =>\n    r._measurement == \"ecoflow_delta_daily_story\" and\n    r.serial == \"${delta_serial}\" and\n    r._field == \"average_output_w\"\n  )\n  |> aggregateWindow(every: 1d, fn: last, createEmpty: false)\n  |> set(key: \"_field\", value: \"Average Load\")\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])",
+          "refId": "B",
+          "legendFormat": "Average Load"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 41,
+  "tags": [
+    "ecoflow",
+    "delta3max",
+    "daily-story",
+    "v2"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "delta_serial",
+        "label": "DELTA 3 Max",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "victron-influx"
+        },
+        "definition": "import \"influxdata/influxdb/schema\"\nschema.tagValues(bucket: v.defaultBucket, tag: \"serial\", predicate: (r) => r._measurement == \"ecoflow_device\" and r.device_type == \"delta3max\", start: -30d)",
+        "query": "import \"influxdata/influxdb/schema\"\nschema.tagValues(bucket: v.defaultBucket, tag: \"serial\", predicate: (r) => r._measurement == \"ecoflow_device\" and r.device_type == \"delta3max\", start: -30d)",
+        "refresh": 2,
+        "includeAll": false,
+        "multi": false,
+        "hide": 0,
+        "current": {
+          "selected": false,
+          "text": "",
+          "value": ""
+        },
+        "options": []
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "30s",
+      "1m",
+      "5m",
+      "15m",
+      "1h"
+    ],
+    "time_options": [
+      "6h",
+      "12h",
+      "24h",
+      "2d",
+      "7d",
+      "14d",
+      "30d"
+    ]
+  },
+  "timezone": "browser",
+  "title": "DELTA 3 Max Plus \u00b7 Daily Story",
+  "uid": "delta-daily-story",
+  "version": 21900,
+  "weekStart": ""
+}

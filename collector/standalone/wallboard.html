@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Operations Wallboard</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Solar Operations Wallboard</h1><p>Full-screen kiosk view</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("wallboard")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span id="wallMode" class="chip">Live mode</span><h2 id="wallTitle" style="margin-top:8px">Connecting…</h2><p id="wallSub">Waiting for Victron data</p></div><div><div id="clock" class="clock"></div><div id="date" class="date"></div></div></div></section>
+ <section class="card span-3 center"><div class="card-head"><h2>Battery</h2></div><div class="hero-value"><span id="soc">--</span><span class="hero-unit">%</span></div><div id="runtime" style="font-size:24px;font-weight:700;margin-top:15px">--</div><div class="muted tiny">runtime</div></section>
+ <section class="card span-3 center"><div class="card-head"><h2>Solar</h2></div><div class="hero-value"><span id="solar">--</span><span class="hero-unit"> W</span></div><div id="charge" class="chip" style="margin-top:18px">--</div></section>
+ <section class="card span-3 center"><div class="card-head"><h2>System Load</h2></div><div class="hero-value"><span id="load">--</span><span class="hero-unit"> W</span></div><div class="muted tiny" style="margin-top:18px">all connected usage</div></section>
+ <section class="card span-3 center"><div class="card-head"><h2>Battery Flow</h2></div><div class="hero-value"><span id="battery">--</span><span class="hero-unit"> W</span></div><div id="direction" class="chip" style="margin-top:18px">--</div></section>
+ <section class="card span-8"><div class="card-head"><h2>Power Trend</h2><span class="tiny muted">Last 6 hours</span></div><canvas id="wallChart" class="chart"></canvas></section>
+ <section class="card span-4"><div class="card-head"><h2>System Status</h2></div><div class="metrics" style="grid-template-columns:1fr 1fr">
+  <div class="metric"><small>Voltage</small><strong id="voltage">--</strong></div><div class="metric"><small>Current</small><strong id="current">--</strong></div>
+  <div class="metric"><small>Expected today</small><strong id="expected">--</strong></div><div class="metric"><small>Sunset SOC</small><strong id="sunset">--</strong></div>
+  <div class="metric"><small>Pi temp</small><strong id="temp">--</strong></div><div class="metric"><small>BLE signal</small><strong id="ble">--</strong></div>
+ </div></section>
+</div>
+<script>
+let hist=[];function draw(){const labels=hist.map(x=>new Date(x.ts*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));SolarUI.draw(SolarUI.$("wallChart"),[{data:hist.map(x=>x.solar_power),color:"#ffd24d"},{data:hist.map(x=>x.system_load),color:"#58a6ff"},{data:hist.map(x=>x.battery_power),color:"#45d483"}],{labels,zero:true,decimals:0})}
+async function refresh(){try{const [d,f]=await Promise.all([SolarUI.get("/api/live"),SolarUI.get("/api/forecast").catch(()=>({}))]);SolarUI.updateStatus(d);const m=SolarUI.classify(d);SolarUI.set("wallMode",SolarUI.title(m.key));SolarUI.set("wallTitle",m.title);SolarUI.set("wallSub",m.sub);SolarUI.set("soc",SolarUI.n(d.battery_soc,0));SolarUI.set("runtime",SolarUI.duration(d.runtime_minutes));SolarUI.set("solar",SolarUI.n(d.solar_power,0));SolarUI.set("charge",SolarUI.title(d.charge_state));SolarUI.set("load",SolarUI.n(d.system_load,1));SolarUI.set("battery",SolarUI.n(d.battery_power,1));SolarUI.set("direction",SolarUI.title(d.battery_direction));SolarUI.set("voltage",SolarUI.volts(d.battery_voltage));SolarUI.set("current",SolarUI.amps(d.battery_current));SolarUI.set("expected",SolarUI.energy(f.forecast_today_wh));SolarUI.set("sunset",SolarUI.percent(f.predicted_soc_sunset));SolarUI.set("temp",SolarUI.finite(d.system?.pi_temp_f)?SolarUI.n(d.system.pi_temp_f,1)+"°F":"--");SolarUI.set("ble",SolarUI.n(Math.min(d.shunt_rssi||0,d.mppt_rssi||0),0)+" dBm")}catch(e){SolarUI.updateStatus(null)}}
+async function history(){try{const h=await SolarUI.get("/api/history?hours=6&fields=solar_power,system_load,battery_power");hist=h.samples||[];draw()}catch(e){}}window.addEventListener("solar-resize",draw);window.addEventListener("DOMContentLoaded",()=>{SolarUI.start(refresh,2000);history();setInterval(history,30000)});
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

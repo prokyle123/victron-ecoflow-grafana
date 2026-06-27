@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Event Timeline</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Automatic Event Timeline</h1><p>State changes, warnings and operating transitions</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("events")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span class="chip">Automatic logging</span><h2>What changed, and when</h2><p>Events are written by the Victron collector and solar forecast service</p></div><div class="center"><div class="hero-value" id="eventCount">--</div><div class="muted">events loaded</div></div></div></section>
+ <section class="card span-5"><div class="card-head"><h2>Recent Events</h2><span class="tiny muted">Last 48 hours</span></div><div id="eventList" class="list"></div></section>
+ <section class="card span-7"><div class="card-head"><h2>Power Context</h2><span class="tiny muted">Last 48 hours</span></div><canvas id="eventChart" class="chart"></canvas></section>
+</div>
+<script>
+let hist=[];function draw(){const labels=hist.map(x=>new Date(x.ts*1000).toLocaleTimeString([],{weekday:"short",hour:"numeric"}));SolarUI.draw(SolarUI.$("eventChart"),[{data:hist.map(x=>x.solar_power),color:"#ffd24d"},{data:hist.map(x=>x.system_load),color:"#58a6ff"},{data:hist.map(x=>x.battery_power),color:"#45d483"}],{labels,zero:true,decimals:0})}
+async function refresh(){try{const [d,e,h]=await Promise.all([SolarUI.get("/api/live"),SolarUI.get("/api/events?hours=48&limit=100"),SolarUI.get("/api/history?hours=48&fields=solar_power,system_load,battery_power")]);SolarUI.updateStatus(d);SolarUI.set("eventCount",(e.events||[]).length);SolarUI.timeline("eventList",e.events||[]);hist=h.samples||[];draw()}catch(e){SolarUI.updateStatus(null)}}window.addEventListener("solar-resize",draw);window.addEventListener("DOMContentLoaded",()=>{refresh();setInterval(refresh,15000)});
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

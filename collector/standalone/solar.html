@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Solar + Usage</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Solar Charging + Usage</h1><p>Shows where every solar watt is going</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("solar")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span id="solarChip" class="chip">Solar routing</span><h2 id="solarTitle" style="margin-top:8px">Waiting for solar</h2><p id="solarSub">This page will come alive when the panel is connected and producing</p></div><div class="center"><div class="hero-value"><span id="solarHero">0</span><span class="hero-unit"> W</span></div><div class="muted">solar generation</div></div></div></section>
+ <section class="card span-8"><div class="card-head"><h2>Live Solar Routing</h2><span id="chargeState" class="chip">--</span></div><div class="flow">
+  <svg viewBox="0 0 900 390" preserveAspectRatio="none"><path class="base" d="M170 195 L350 195"/><path id="s1" class="energy solar-line" d="M170 195 L350 195"/><path class="base" d="M510 195 L620 195 L620 90 L730 90"/><path id="s2" class="energy load-line" d="M510 195 L620 195 L620 90 L730 90"/><path class="base" d="M510 195 L620 195 L620 300 L730 300"/><path id="s3" class="energy battery-line" d="M510 195 L620 195 L620 300 L730 300"/></svg>
+  <div class="node" style="left:20px;top:136px"><div class="icon">☀️</div><div class="name">Solar</div><div id="nodeSolar" class="value">0 W</div><div id="nodePv" class="sub">Panel disconnected</div></div>
+  <div class="node" style="left:350px;top:136px"><div class="icon">⚡</div><div class="name">MPPT 75/15</div><div id="nodeMppt" class="value">Off</div><div id="nodeCharge" class="sub">0 A charging</div></div>
+  <div class="node" style="right:15px;top:30px"><div class="icon">🏠</div><div class="name">System usage</div><div id="nodeLoad" class="value">--</div><div id="nodeCoverage" class="sub">-- solar coverage</div></div>
+  <div class="node" style="right:15px;bottom:25px"><div class="icon">🔋</div><div class="name">Battery</div><div id="nodeBattery" class="value">--</div><div id="nodeSoc" class="sub">-- state of charge</div></div>
+ </div></section>
+ <section class="card span-4"><div class="card-head"><h2>Solar Split</h2></div><div class="metrics" style="grid-template-columns:1fr 1fr">
+  <div class="metric"><small>Solar → load</small><strong id="toLoad">--</strong></div><div class="metric"><small>Solar → battery</small><strong id="toBattery">--</strong></div>
+  <div class="metric"><small>Battery → load</small><strong id="fromBattery">--</strong></div><div class="metric"><small>Surplus</small><strong id="surplus">--</strong></div>
+  <div class="metric"><small>Load coverage</small><strong id="coverage">--</strong></div><div class="metric"><small>Panel utilization</small><strong id="util">--</strong></div>
+ </div></section>
+ <section class="card span-12"><div class="card-head"><h2>Solar, Load and Battery</h2><span class="tiny muted">Last 8 hours</span></div><canvas id="solarChart" class="chart"></canvas></section>
+</div>
+<script>
+let hist=[];function draw(){const labels=hist.map(x=>new Date(x.ts*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));SolarUI.draw(SolarUI.$("solarChart"),[{data:hist.map(x=>x.solar_power),color:"#ffd24d"},{data:hist.map(x=>x.system_load),color:"#58a6ff"},{data:hist.map(x=>x.battery_power),color:"#45d483"}],{labels,zero:true,decimals:0})}
+async function refresh(){try{const d=await SolarUI.get("/api/live");SolarUI.updateStatus(d);const s=Number(d.solar_power)||0,b=Number(d.battery_power)||0;SolarUI.set("solarHero",SolarUI.n(s,0));SolarUI.set("solarChip",s>1?"Solar producing":"No solar input");SolarUI.set("solarTitle",s>1?(b>1?"Running load and charging battery":b<-1?"Solar assist with battery support":"Solar matching the load"):"Panel not currently producing");SolarUI.set("solarSub",s>1?"Live routing is calculated from the MPPT and SmartShunt":"Expected while the panel is disconnected, shaded or it is dark");SolarUI.set("chargeState",SolarUI.title(d.charge_state));SolarUI.set("nodeSolar",SolarUI.power(s));SolarUI.set("nodePv",d.mppt_panel_voltage==null?"PV voltage unavailable":SolarUI.volts(d.mppt_panel_voltage));SolarUI.set("nodeMppt",SolarUI.title(d.charge_state));SolarUI.set("nodeCharge",SolarUI.amps(d.mppt_charge_current)+" charging");SolarUI.set("nodeLoad",SolarUI.power(d.system_load));SolarUI.set("nodeCoverage",SolarUI.percent(d.solar_coverage_percent)+" solar coverage");SolarUI.set("nodeBattery",SolarUI.power(d.battery_power));SolarUI.set("nodeSoc",SolarUI.percent(d.battery_soc)+" state of charge");SolarUI.set("toLoad",SolarUI.power(d.solar_to_load));SolarUI.set("toBattery",SolarUI.power(d.solar_to_battery));SolarUI.set("fromBattery",SolarUI.power(d.battery_to_load));SolarUI.set("surplus",SolarUI.power(d.solar_surplus_power));SolarUI.set("coverage",SolarUI.percent(d.solar_coverage_percent));SolarUI.set("util",SolarUI.percent(d.panel_utilization));["s1","s2","s3"].forEach(id=>SolarUI.$(id).classList.remove("active","reverse"));if(s>.2)SolarUI.$("s1").classList.add("active");if(Number(d.solar_to_load)>.2)SolarUI.$("s2").classList.add("active");if(Math.abs(b)>.2){SolarUI.$("s3").classList.add("active");if(b<0)SolarUI.$("s3").classList.add("reverse")}}catch(e){SolarUI.updateStatus(null)}}
+async function history(){try{const h=await SolarUI.get("/api/history?hours=8&fields=solar_power,system_load,battery_power");hist=h.samples||[];draw()}catch(e){}}window.addEventListener("solar-resize",draw);window.addEventListener("DOMContentLoaded",()=>{SolarUI.start(refresh,2200);history();setInterval(history,30000)});
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

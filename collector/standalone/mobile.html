@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Out & About</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Out & About</h1><p>Fast mobile view for checking the system from your phone</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("mobile")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span id="mobileMode" class="chip">Live mode</span><h2 id="mobileModeTitle" style="margin-top:8px">Connecting…</h2><p id="mobileModeSub">Waiting for power data</p></div><div><div id="clock" class="clock"></div><div id="date" class="date"></div></div></div></section>
+ <section class="card span-5 center"><div class="card-head"><h2>Battery Reserve</h2><span id="batteryState" class="chip">--</span></div><div style="display:grid;place-items:center"><div id="socRing" class="ring"><div><b id="soc">--</b><span>%</span><div class="tiny muted">state of charge</div></div></div></div><div class="metrics" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="metric"><small>Runtime</small><strong id="runtime">--</strong></div><div class="metric"><small>Remaining</small><strong id="remaining">--</strong></div></div></section>
+ <section class="card span-7"><div class="card-head"><h2>Right Now</h2><span id="updated" class="tiny muted">--</span></div><div class="metrics" style="grid-template-columns:1fr 1fr">
+  <div class="metric"><small>System load</small><strong id="load">--</strong><em>Connected consumption</em></div>
+  <div class="metric"><small>Solar</small><strong id="solar">--</strong><em id="solarState">--</em></div>
+  <div class="metric"><small>Battery flow</small><strong id="batteryPower">--</strong><em id="batteryDirection">--</em></div>
+  <div class="metric"><small>Battery voltage</small><strong id="voltage">--</strong><em id="current">--</em></div>
+ </div><div style="margin-top:14px"><div class="tiny muted" style="display:flex;justify-content:space-between"><span>Battery level</span><span id="socText">--</span></div><div class="progress" style="margin-top:7px"><i id="socBar"></i></div></div>
+ </section>
+ <section class="card span-6"><div class="card-head"><h2>Today</h2></div><div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric"><small>Energy used</small><strong id="usedToday">--</strong></div><div class="metric"><small>Solar made</small><strong id="solarToday">--</strong></div><div class="metric"><small>Battery discharged</small><strong id="disToday">--</strong></div><div class="metric"><small>Battery charged</small><strong id="chgToday">--</strong></div></div></section>
+ <section class="card span-6"><div class="card-head"><h2>Forecast & Health</h2></div><div class="metrics" style="grid-template-columns:1fr 1fr"><div class="metric"><small>Expected today</small><strong id="forecastToday">--</strong></div><div class="metric"><small>SOC at sunset</small><strong id="sunsetSoc">--</strong></div><div class="metric"><small>Bluetooth</small><strong id="ble">--</strong></div><div class="metric"><small>Pi power</small><strong id="piPower">--</strong></div></div></section>
+</div>
+<script>
+async function refresh(){try{const [d,f]=await Promise.all([SolarUI.get("/api/live"),SolarUI.get("/api/forecast").catch(()=>({}))]);SolarUI.updateStatus(d);const m=SolarUI.classify(d);SolarUI.set("mobileMode",SolarUI.title(m.key));SolarUI.set("mobileModeTitle",m.title);SolarUI.set("mobileModeSub",m.sub);SolarUI.set("soc",SolarUI.n(d.battery_soc,0));SolarUI.ring("socRing",d.battery_soc);SolarUI.set("socText",SolarUI.percent(d.battery_soc));SolarUI.width("socBar",d.battery_soc);SolarUI.set("batteryState",SolarUI.title(d.battery_direction));SolarUI.set("runtime",SolarUI.duration(d.runtime_minutes));SolarUI.set("remaining",SolarUI.energy(d.remaining_energy_wh));SolarUI.set("load",SolarUI.power(d.system_load));SolarUI.set("solar",SolarUI.power(d.solar_power));SolarUI.set("solarState",SolarUI.title(d.charge_state));SolarUI.set("batteryPower",SolarUI.power(d.battery_power));SolarUI.set("batteryDirection",SolarUI.title(d.battery_direction));SolarUI.set("voltage",SolarUI.volts(d.battery_voltage));SolarUI.set("current",SolarUI.amps(d.battery_current));SolarUI.set("usedToday",SolarUI.energy(d.energy?.load_today_wh));SolarUI.set("solarToday",SolarUI.energy(d.energy?.solar_today_wh));SolarUI.set("disToday",SolarUI.energy(d.energy?.battery_discharge_today_wh));SolarUI.set("chgToday",SolarUI.energy(d.energy?.battery_charge_today_wh));SolarUI.set("forecastToday",SolarUI.energy(f.forecast_today_wh));SolarUI.set("sunsetSoc",SolarUI.percent(f.predicted_soc_sunset));SolarUI.set("ble",`${SolarUI.n(Math.min(d.shunt_rssi||0,d.mppt_rssi||0),0)} dBm`);SolarUI.set("piPower",d.system?.power_health_text||"--");SolarUI.set("updated",new Date(d.timestamp*1000).toLocaleTimeString())}catch(e){SolarUI.updateStatus(null)}}window.addEventListener("DOMContentLoaded",()=>SolarUI.start(refresh,2500));
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Automatic Mode</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Automatic Power Mode</h1><p>One page that adapts to the current source and direction of energy</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("auto")</script>
+
+<div class="grid">
+ <section class="card span-12"><div id="autoBanner" class="mode-banner"><div><span id="modeKey" class="chip">Detecting</span><h2 id="modeTitle" style="margin-top:8px">Reading system</h2><p id="modeSub">The page changes automatically as conditions change</p></div><div><div id="clock" class="clock"></div><div id="date" class="date"></div></div></div></section>
+ <section class="card span-4 center"><div style="display:grid;place-items:center"><div id="socRing" class="ring"><div><b id="soc">--</b><span>%</span><div class="tiny muted">battery reserve</div></div></div></div><div style="margin-top:15px;font-size:24px;font-weight:700" id="runtime">--</div><div class="muted tiny">estimated runtime</div></section>
+ <section class="card span-8"><div class="card-head"><h2>Current Balance</h2></div><div class="metrics">
+  <div class="metric"><small>Solar</small><strong id="solar">--</strong></div><div class="metric"><small>Load</small><strong id="load">--</strong></div>
+  <div class="metric"><small>Battery</small><strong id="battery">--</strong></div><div class="metric"><small>Charge state</small><strong id="charge">--</strong></div>
+  <div class="metric"><small>Solar coverage</small><strong id="coverage">--</strong></div><div class="metric"><small>Remaining</small><strong id="remaining">--</strong></div>
+  <div class="metric"><small>Expected today</small><strong id="expected">--</strong></div><div class="metric"><small>Sunset SOC</small><strong id="sunset">--</strong></div>
+ </div></section>
+ <section class="card span-12"><div class="card-head"><h2>What the System Is Doing</h2></div><div id="explain" class="metrics"></div></section>
+</div>
+<script>
+async function refresh(){try{const [d,f]=await Promise.all([SolarUI.get("/api/live"),SolarUI.get("/api/forecast").catch(()=>({}))]);SolarUI.updateStatus(d);const m=SolarUI.classify(d);SolarUI.set("modeKey",SolarUI.title(m.key));SolarUI.set("modeTitle",m.title);SolarUI.set("modeSub",m.sub);SolarUI.$("autoBanner").style.borderColor=m.color;SolarUI.set("soc",SolarUI.n(d.battery_soc,0));SolarUI.ring("socRing",d.battery_soc);SolarUI.set("runtime",SolarUI.duration(d.runtime_minutes));SolarUI.set("solar",SolarUI.power(d.solar_power));SolarUI.set("load",SolarUI.power(d.system_load));SolarUI.set("battery",SolarUI.power(d.battery_power));SolarUI.set("charge",SolarUI.title(d.charge_state));SolarUI.set("coverage",SolarUI.percent(d.solar_coverage_percent));SolarUI.set("remaining",SolarUI.energy(d.remaining_energy_wh));SolarUI.set("expected",SolarUI.energy(f.forecast_today_wh));SolarUI.set("sunset",SolarUI.percent(f.predicted_soc_sunset));let cards=[];if(m.key==="battery-only")cards=[["Source","Battery only","No solar is actively supplying the system."],["Priority","Preserve runtime","Connected load directly determines survival time."],["Watch",SolarUI.duration(d.runtime_minutes),"Estimated remaining at the current load."],["Input state",SolarUI.title(d.charge_state),"The MPPT is not currently charging."]];else if(m.key==="solar-surplus")cards=[["Source","Solar surplus","Solar is covering usage and charging the battery."],["To load",SolarUI.power(d.solar_to_load),"Solar sent directly to connected equipment."],["To battery",SolarUI.power(d.solar_to_battery),"Excess solar stored for later."],["Performance",SolarUI.percent(f.performance_score),"Actual output versus weather forecast."]];else if(m.key==="solar-assist")cards=[["Source","Solar + battery","The load is larger than current solar production."],["Solar share",SolarUI.percent(d.solar_coverage_percent),"Part of the load covered directly by solar."],["Battery share",SolarUI.percent(d.battery_coverage_percent),"The remainder supplied by the battery."],["Forecast remaining",SolarUI.energy(f.forecast_remaining_today_wh),"Possible energy still available today."]];else cards=[["Collector",d.collector_running?"Running":"Stopped","Victron Bluetooth collection status."],["SmartShunt",d.shunt_online?"Online":"Offline","Battery measurement link."],["MPPT",d.mppt_online?"Online":"Offline","Solar-controller measurement link."],["Pi power",d.system?.power_health_text||"--","Raspberry Pi supply health."]];SolarUI.html("explain",cards.map(c=>`<div class="metric"><small>${c[0]}</small><strong>${c[1]}</strong><em>${c[2]}</em></div>`).join(""))}catch(e){SolarUI.updateStatus(null)}}window.addEventListener("DOMContentLoaded",()=>SolarUI.start(refresh,2000));
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

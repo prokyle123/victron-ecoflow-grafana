@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Solar Forecast</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Standalone Solar Forecast</h1><p>Expected production without opening Grafana</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("forecast")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span class="chip" id="forecastStatus">Forecast service</span><h2 id="forecastTitle" style="margin-top:8px">Loading forecast…</h2><p id="forecastSub">Weather-based global tilted irradiance model</p></div><div class="center"><div class="hero-value"><span id="expectedNow">--</span><span class="hero-unit"> W</span></div><div class="muted">expected right now</div></div></div></section>
+ <section class="card span-12"><div class="metrics">
+  <div class="metric"><small>Expected today</small><strong id="today">--</strong></div><div class="metric"><small>Remaining today</small><strong id="remaining">--</strong></div>
+  <div class="metric"><small>Tomorrow</small><strong id="tomorrow">--</strong></div><div class="metric"><small>Performance</small><strong id="score">--</strong></div>
+  <div class="metric"><small>Cloud cover</small><strong id="clouds">--</strong></div><div class="metric"><small>Irradiance</small><strong id="gti">--</strong></div>
+  <div class="metric"><small>Sunset SOC</small><strong id="sunsetSoc">--</strong></div><div class="metric"><small>Hours to sunset</small><strong id="hours">--</strong></div>
+ </div></section>
+ <section class="card span-8"><div class="card-head"><h2>Expected Solar Power</h2><span class="tiny muted">Forecast horizon</span></div><canvas id="forecastChart" class="chart"></canvas></section>
+ <section class="card span-4"><div class="card-head"><h2>Daily Outlook</h2></div><div id="days" class="list"></div></section>
+</div>
+<script>
+let data={};function draw(){const pts=data.points||[],labels=pts.map(p=>new Date(p.ts*1000).toLocaleString([],{weekday:"short",hour:"numeric"}));SolarUI.draw(SolarUI.$("forecastChart"),[{data:pts.map(p=>p.expected_power_w),color:"#ffd24d"}],{labels,zero:true,decimals:0})}
+async function refresh(){try{const [d,f]=await Promise.all([SolarUI.get("/api/live"),SolarUI.get("/api/forecast")]);data=f;SolarUI.updateStatus(d);SolarUI.set("forecastStatus",f.ready?"Forecast ready":"Forecast unavailable");SolarUI.set("forecastTitle",f.panel_rated_watts>0?`${SolarUI.n(f.panel_rated_watts,0)} W panel model`:"Panel wattage not configured");SolarUI.set("forecastSub",f.panel_installed?"Performance scoring enabled":"Forecast enabled · performance score paused until panel is installed");SolarUI.set("expectedNow",SolarUI.n(f.current_expected_power_w,0));SolarUI.set("today",SolarUI.energy(f.forecast_today_wh));SolarUI.set("remaining",SolarUI.energy(f.forecast_remaining_today_wh));SolarUI.set("tomorrow",SolarUI.energy(f.forecast_tomorrow_wh));SolarUI.set("score",SolarUI.percent(f.performance_score));SolarUI.set("clouds",SolarUI.percent(f.current_cloud_cover));SolarUI.set("gti",SolarUI.finite(f.current_gti_wm2)?SolarUI.n(f.current_gti_wm2,0)+" W/m²":"--");SolarUI.set("sunsetSoc",SolarUI.percent(f.predicted_soc_sunset));SolarUI.set("hours",SolarUI.finite(f.hours_to_sunset)?SolarUI.n(f.hours_to_sunset,1)+" h":"--");SolarUI.html("days",(f.daily||[]).map(x=>`<div class="list-item"><b>${new Date(x.date+"T12:00").toLocaleDateString([],{weekday:"long"})}</b><br>${SolarUI.energy(x.expected_energy_wh)} expected · sunset ${x.sunset?new Date(x.sunset).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"--"}</div>`).join(""));draw()}catch(e){SolarUI.updateStatus(null);SolarUI.set("forecastTitle","Forecast configuration needed")}}window.addEventListener("solar-resize",draw);window.addEventListener("DOMContentLoaded",()=>SolarUI.start(refresh,30000));
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

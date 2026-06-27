@@ -1,0 +1,27 @@
+# Secrets and local configuration
+.env
+*.env
+!*.env.example
+
+# Python and runtime state
+venv/
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite*
+*.db
+/var/
+state/
+*.state.json
+
+# Container and dashboard data
+influxdb-data/
+grafana-data/
+
+# Local archives and editor files
+release/*.zip
+*.rar
+*.zip
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Victron Dashboard Suite</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Standalone Dashboard Suite</h1><p>Choose the view that matches what you are doing</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("hub")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span class="chip" id="modeChip">Detecting mode</span><h2 id="modeTitle" style="margin-top:8px">Connecting…</h2><p id="modeSub">Reading SmartShunt and MPPT data</p></div><div class="center"><div class="hero-value"><span id="hubSoc">--</span><span class="hero-unit">%</span></div><div class="muted tiny">Battery</div></div></div></section>
+ <section class="span-12 dashboard-links">
+  <a class="dash-link" href="/auto"><div class="ico">🧠</div><h3>Automatic Mode</h3><p>Changes its message and layout based on solar, battery and load conditions.</p></a>
+  <a class="dash-link" href="/mobile"><div class="ico">📱</div><h3>Out & About</h3><p>Compact phone dashboard with battery, runtime, load, forecast and health.</p></a>
+  <a class="dash-link" href="/battery-only"><div class="ico">🔋</div><h3>Battery-Only</h3><p>Runtime, remaining capacity, discharge rate and survival-focused trends.</p></a>
+  <a class="dash-link" href="/solar-live"><div class="ico">☀️</div><h3>Solar + Usage</h3><p>Shows solar splitting between system usage and battery charging.</p></a>
+  <a class="dash-link" href="/night-watch"><div class="ico">🌙</div><h3>Night Watch</h3><p>Low-glare overnight page with sunrise, runtime and load budget.</p></a>
+  <a class="dash-link" href="/wallboard"><div class="ico">🖥️</div><h3>Operations Wallboard</h3><p>Large, full-screen status board for a mounted display or kiosk.</p></a>
+  <a class="dash-link" href="/forecast-view"><div class="ico">🌤️</div><h3>Solar Forecast</h3><p>Weather-based expected production and predicted battery at sunset.</p></a>
+  <a class="dash-link" href="/events-view"><div class="ico">🕒</div><h3>Event Timeline</h3><p>Recent automatic events, state changes, warnings and power context.</p></a>
+  <a class="dash-link" href="/"><div class="ico">⚡</div><h3>Original Energy Flow</h3><p>The first standalone animated flow page currently embedded in Grafana.</p></a>
+ </section>
+</div>
+<script>
+window.addEventListener("DOMContentLoaded",()=>SolarUI.start(async()=>{try{const d=await SolarUI.get("/api/live");SolarUI.updateStatus(d);const m=SolarUI.classify(d);SolarUI.set("modeTitle",m.title);SolarUI.set("modeSub",m.sub);SolarUI.set("modeChip",SolarUI.title(m.key));SolarUI.set("hubSoc",SolarUI.n(d.battery_soc,0))}catch(e){SolarUI.updateStatus(null)}},2500));
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

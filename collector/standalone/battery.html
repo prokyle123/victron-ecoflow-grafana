@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Battery-Only</title></head><body><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Battery-Only Command</h1><p>Built for operation with no active solar or external charging</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("battery")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span class="chip" id="isoChip">Checking sources</span><h2 id="isoTitle" style="margin-top:8px">Battery reserve</h2><p id="isoSub">Calculating how long the connected load can operate</p></div><div class="center"><div class="hero-value"><span id="runtimeHero">--</span></div><div class="muted">estimated runtime</div></div></div></section>
+ <section class="card span-4 center"><div class="card-head"><h2>State of Charge</h2></div><div style="display:grid;place-items:center"><div id="socRing" class="ring"><div><b id="soc">--</b><span>%</span><div class="tiny muted">60Ah battery</div></div></div></div></section>
+ <section class="card span-8"><div class="card-head"><h2>Reserve Detail</h2></div><div class="metrics">
+  <div class="metric"><small>Remaining energy</small><strong id="remainingWh">--</strong></div><div class="metric"><small>Remaining capacity</small><strong id="remainingAh">--</strong></div>
+  <div class="metric"><small>Current load</small><strong id="load">--</strong></div><div class="metric"><small>Discharge rate</small><strong id="rate">--</strong></div>
+  <div class="metric"><small>Battery voltage</small><strong id="voltage">--</strong></div><div class="metric"><small>Battery current</small><strong id="current">--</strong></div>
+  <div class="metric"><small>Used today</small><strong id="used">--</strong></div><div class="metric"><small>Reserve status</small><strong id="reserve">--</strong></div>
+ </div></section>
+ <section class="card span-8"><div class="card-head"><h2>Battery and Load History</h2><span class="tiny muted">Last 12 hours</span></div><canvas id="batteryChart" class="chart"></canvas></section>
+ <section class="card span-4"><div class="card-head"><h2>Survival Guide</h2></div><div class="list" id="advice"></div></section>
+</div>
+<script>
+let hist=[];function draw(){const labels=hist.map(x=>new Date(x.ts*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));SolarUI.draw(SolarUI.$("batteryChart"),[{data:hist.map(x=>x.battery_soc),color:"#45d483"},{data:hist.map(x=>x.system_load),color:"#58a6ff"},{data:hist.map(x=>x.battery_voltage),color:"#ffd24d"}],{labels,zero:false,decimals:1})}
+async function refresh(){try{const d=await SolarUI.get("/api/live");SolarUI.updateStatus(d);const isolated=Number(d.solar_power||0)<1;SolarUI.set("isoChip",isolated?"No charging source":"Charging source detected");SolarUI.set("isoTitle",isolated?"Battery-only operation":"Battery page · source active");SolarUI.set("isoSub",isolated?"The SmartShunt is measuring all energy leaving the battery":"Solar is present, so runtime can increase while this page remains open");SolarUI.set("runtimeHero",SolarUI.duration(d.runtime_minutes));SolarUI.set("soc",SolarUI.n(d.battery_soc,0));SolarUI.ring("socRing",d.battery_soc);SolarUI.set("remainingWh",SolarUI.energy(d.remaining_energy_wh));SolarUI.set("remainingAh",SolarUI.finite(d.remaining_ah)?SolarUI.n(d.remaining_ah,1)+" Ah":"--");SolarUI.set("load",SolarUI.power(d.system_load));SolarUI.set("rate",SolarUI.finite(d.battery_rate_percent_per_hour)?SolarUI.n(Math.abs(d.battery_rate_percent_per_hour),2)+"%/h":"--");SolarUI.set("voltage",SolarUI.volts(d.battery_voltage));SolarUI.set("current",SolarUI.amps(d.battery_current));SolarUI.set("used",SolarUI.energy(d.energy?.load_today_wh));const soc=Number(d.battery_soc||0);SolarUI.set("reserve",soc<=10?"Critical":soc<=25?"Low":soc<=50?"Moderate":"Healthy");const a=[];a.push(`<div class="list-item"><b>At this load</b><br>${SolarUI.duration(d.runtime_minutes)} estimated remaining.</div>`);if(soc<25)a.push(`<div class="list-item warning"><b>Protect reserve</b><br>Reduce nonessential loads.</div>`);if(d.system?.under_voltage_now)a.push(`<div class="list-item critical"><b>Pi undervoltage</b><br>Improve the 5V supply or cable.</div>`);if(isolated)a.push(`<div class="list-item"><b>No active input</b><br>All connected usage is coming from the battery.</div>`);SolarUI.html("advice",a.join(""))}catch(e){SolarUI.updateStatus(null)}}
+async function history(){try{const h=await SolarUI.get("/api/history?hours=12&fields=battery_soc,battery_voltage,system_load");hist=h.samples||[];draw()}catch(e){}}window.addEventListener("solar-resize",draw);window.addEventListener("DOMContentLoaded",()=>{SolarUI.start(refresh,2500);history();setInterval(history,30000)});
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>

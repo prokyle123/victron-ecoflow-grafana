@@ -1,0 +1,26 @@
+name: Validate project
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python sources
+        run: python -m py_compile collector/collector.py collector/ecoflow_collector.py collector/forecast.py
+      - name: Validate Grafana JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path('grafana/dashboards').glob('*.json'):
+              json.loads(path.read_text())
+              print('OK', path)
+          PY

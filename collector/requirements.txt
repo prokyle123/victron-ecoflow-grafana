@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+influxdb-client>=1.45,<2
+psutil>=5.9,<8
+victron-ble>=0.9,<1
+requests>=2.31,<3
+paho-mqtt>=1.6,<2

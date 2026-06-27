@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07101b"><link rel="stylesheet" href="/dashboards/common.css"><script defer src="/dashboards/common.js"></script><title>Night Watch</title></head><body class="low-glare"><div class="shell">
+<div class="topbar">
+ <div class="brand"><div class="logo">☀</div><div><h1>Night Watch</h1><p>Low-glare battery survival view for dark or no-input operation</p></div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <span class="status"><i id="liveDot" class="dot"></i><span id="liveText">Connecting…</span></span>
+  <nav class="nav">
+   <a data-page="hub" href="/dashboards">Suite</a><a data-page="auto" href="/auto">Auto</a>
+   <a data-page="mobile" href="/mobile">Mobile</a><a data-page="battery" href="/battery-only">Battery</a>
+   <a data-page="solar" href="/solar-live">Solar</a><a data-page="night" href="/night-watch">Night</a>
+   <a data-page="forecast" href="/forecast-view">Forecast</a><a data-page="events" href="/events-view">Events</a>
+   <a data-page="wallboard" href="/wallboard">Wallboard</a><a href="/">Original</a>
+   <a id="grafanaLink" href="#">Grafana</a>
+  </nav>
+ </div>
+</div>
+<script>document.getElementById("grafanaLink").href=location.protocol+"//"+location.hostname+":9000";SolarUI.nav("night")</script>
+
+<div class="grid">
+ <section class="card span-12"><div class="mode-banner"><div><span class="chip">Overnight reserve</span><h2 id="nightTitle" style="margin-top:8px">Watching the battery</h2><p id="nightSub">No solar input is expected at night</p></div><div><div id="clock" class="clock"></div><div id="date" class="date"></div></div></div></section>
+ <section class="card span-6 center"><div class="card-head"><h2>Battery Through the Night</h2></div><div style="display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap"><div id="socRing" class="ring"><div><b id="soc">--</b><span>%</span></div></div><div><div class="hero-value" id="runtime">--</div><div class="muted">estimated runtime</div></div></div></section>
+ <section class="card span-6"><div class="card-head"><h2>Until Sunrise</h2></div><div class="metrics" style="grid-template-columns:1fr 1fr">
+  <div class="metric"><small>Next sunrise</small><strong id="sunrise">--</strong></div><div class="metric"><small>Hours away</small><strong id="hoursSunrise">--</strong></div>
+  <div class="metric"><small>Current load</small><strong id="load">--</strong></div><div class="metric"><small>Expected overnight use</small><strong id="overnightUse">--</strong></div>
+  <div class="metric"><small>Projected SOC</small><strong id="projectedSoc">--</strong></div><div class="metric"><small>Reserve verdict</small><strong id="verdict">--</strong></div>
+ </div></section>
+ <section class="card span-8"><div class="card-head"><h2>Overnight Load Trend</h2><span class="tiny muted">Last 12 hours</span></div><canvas id="nightChart" class="chart"></canvas></section>
+ <section class="card span-4"><div class="card-head"><h2>Quiet Status</h2></div><div id="nightList" class="list"></div></section>
+</div>
+<script>
+let hist=[];function draw(){const labels=hist.map(x=>new Date(x.ts*1000).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));SolarUI.draw(SolarUI.$("nightChart"),[{data:hist.map(x=>x.system_load),color:"#54bf82"},{data:hist.map(x=>x.battery_soc),color:"#d8fbe5"}],{labels,zero:false,decimals:1})}
+async function refresh(){try{const [d,f]=await Promise.all([SolarUI.get("/api/live"),SolarUI.get("/api/forecast").catch(()=>({}))]);SolarUI.updateStatus(d);SolarUI.set("soc",SolarUI.n(d.battery_soc,0));SolarUI.ring("socRing",d.battery_soc);SolarUI.set("runtime",SolarUI.duration(d.runtime_minutes));SolarUI.set("load",SolarUI.power(d.system_load));let sunrise=f.sunrise_ts?new Date(f.sunrise_ts*1000):null;if(sunrise&&sunrise<Date.now())sunrise=new Date(sunrise.getTime()+86400000);const hrs=sunrise?Math.max(0,(sunrise-Date.now())/3600000):null;SolarUI.set("sunrise",sunrise?sunrise.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):"--");SolarUI.set("hoursSunrise",SolarUI.finite(hrs)?SolarUI.n(hrs,1)+" h":"--");const overnight=SolarUI.finite(hrs)?Number(d.system_load||0)*hrs:null;SolarUI.set("overnightUse",SolarUI.energy(overnight));const cap=Number(d.battery_capacity_ah||0)*Number(d.battery_nominal_v||0),remain=Number(d.remaining_energy_wh||0);const proj=cap>0&&SolarUI.finite(overnight)?Math.max(0,Math.min(100,(remain-overnight)/cap*100)):null;SolarUI.set("projectedSoc",SolarUI.percent(proj));SolarUI.set("verdict",proj==null?"--":proj<10?"Critical":proj<25?"Tight":"Comfortable");SolarUI.set("nightTitle",Number(d.solar_power)>1?"Solar is still active":"Battery watch active");SolarUI.set("nightSub",Number(d.solar_power)>1?"The page will transition naturally as daylight fades":"Current load is being supplied without solar input");const list=[`<div class="list-item"><b>Load</b><br>${SolarUI.power(d.system_load)} connected.</div>`,`<div class="list-item"><b>Battery</b><br>${SolarUI.volts(d.battery_voltage)} at ${SolarUI.percent(d.battery_soc)}.</div>`];if(proj!==null&&proj<25)list.push(`<div class="list-item warning"><b>Reduce overnight usage</b><br>Projected sunrise reserve is ${SolarUI.percent(proj)}.</div>`);if(d.system?.under_voltage_now)list.push(`<div class="list-item critical"><b>Pi undervoltage</b><br>The 5V supply needs attention.</div>`);SolarUI.html("nightList",list.join(""))}catch(e){SolarUI.updateStatus(null)}}
+async function history(){try{const h=await SolarUI.get("/api/history?hours=12&fields=system_load,battery_soc");hist=h.samples||[];draw()}catch(e){}}window.addEventListener("solar-resize",draw);window.addEventListener("DOMContentLoaded",()=>{SolarUI.start(refresh,2500);history();setInterval(history,30000)});
+</script><div class="footer">Victron Solar Standalone Suite · Local live data from this Raspberry Pi</div></div></body></html>
